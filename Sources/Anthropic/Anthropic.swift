@@ -1,1 +1,1 @@
-@frozen public enum Anthropic {}
+public enum Anthropic {}

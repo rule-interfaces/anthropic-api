@@ -1,7 +1,6 @@
 public import Anthropic_API
 
 extension Anthropic.API {
-    @frozen
     public enum Laws {}
 }
 

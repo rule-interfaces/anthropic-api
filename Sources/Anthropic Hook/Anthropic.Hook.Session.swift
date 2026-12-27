@@ -1,3 +1,3 @@
 extension Anthropic.Hook {
-    @frozen public enum Session {}
+    public enum Session {}
 }

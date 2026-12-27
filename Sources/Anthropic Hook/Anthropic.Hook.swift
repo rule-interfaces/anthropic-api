@@ -1,3 +1,3 @@
 extension Anthropic {
-    @frozen public enum Hook {}
+    public enum Hook {}
 }
