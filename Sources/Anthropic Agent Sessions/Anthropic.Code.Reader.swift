@@ -7,7 +7,6 @@
     public import Time
 
     extension Anthropic.Code {
-        /// Claude Code's sessions under a home folder: its transcripts, and over them its runtime records.
         public struct Reader: Sendable {
             var transcripts: Agent.Transcript.Reader
             let runtimes: File.Directory
@@ -36,7 +35,6 @@
             return sessions.values.sorted(by: Agent.Session.precedes)
         }
 
-        /// The bytes of each `.json` file of the folder of at most 64 KiB, links left out.
         static func records(in folder: File.Directory) -> [[Byte]] {
             var records: [[Byte]] = []
             do throws(File.Directory.Walk.Error) {
