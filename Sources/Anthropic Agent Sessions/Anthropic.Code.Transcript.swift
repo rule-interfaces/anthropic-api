@@ -11,7 +11,9 @@
     }
 
     extension Anthropic.Code.Transcript {
-        public static let folder = ".claude/projects"
+        public static func folder(in home: File.Directory) -> File.Directory {
+            File.Directory(home.path / ".claude" / "projects")
+        }
 
         public static let basis = "Transcript metadata; no live runtime record"
 

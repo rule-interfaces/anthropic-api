@@ -26,6 +26,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/agent", branch: "main"),
+        .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "JSON"]),
@@ -54,6 +55,7 @@ let package = Package(
                 .target(name: "Anthropic"),
                 .product(name: "Agent", package: "agent", condition: .when(traits: ["Agent"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Agent"])),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Agent"])),
                 .product(name: "ISO 8601-1", package: "iso-8601-1", condition: .when(traits: ["Agent"])),
                 .product(name: "JSON", package: "json", condition: .when(traits: ["Agent"])),
                 .product(name: "JSON Standard Library Integration", package: "json", condition: .when(traits: ["Agent"])),
@@ -136,6 +138,7 @@ let package = Package(
         .testTarget(
             name: "Anthropic Agent Sessions Tests",
             dependencies: [
+                .product(name: "File System Test Support", package: "file-system", condition: .when(traits: ["Agent"])),
                 .target(name: "Anthropic"),
                 .target(name: "Anthropic Agent Sessions"),
                 .product(name: "Agent", package: "agent", condition: .when(traits: ["Agent"])),

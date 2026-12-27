@@ -10,7 +10,9 @@
     }
 
     extension Anthropic.Code.Runtime {
-        public static let folder = ".claude/sessions"
+        public static func folder(in home: File.Directory) -> File.Directory {
+            File.Directory(home.path / ".claude" / "sessions")
+        }
 
         public static let basis = "Explicit Claude runtime metadata"
 
