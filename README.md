@@ -8,12 +8,12 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ## Install
 
-- `.package(url: "https://github.com/rule-interfaces/anthropic", branch: "main")`
-- `.product(name: "Anthropic", package: "anthropic")`
-- `.product(name: "Anthropic API", package: "anthropic")`
-- `.product(name: "Anthropic Hook", package: "anthropic")`
-- `.product(name: "Anthropic HTTP Client", package: "anthropic")`
-- `.product(name: "Anthropic Test Support", package: "anthropic")`
+- `.package(url: "https://github.com/rule-interfaces/anthropic-api", branch: "main")`
+- `.product(name: "Anthropic", package: "anthropic-api")`
+- `.product(name: "Anthropic API", package: "anthropic-api")`
+- `.product(name: "Anthropic Hook", package: "anthropic-api")`
+- `.product(name: "Anthropic HTTP Client", package: "anthropic-api")`
+- `.product(name: "Anthropic Test Support", package: "anthropic-api")`
 
 ## Products
 
