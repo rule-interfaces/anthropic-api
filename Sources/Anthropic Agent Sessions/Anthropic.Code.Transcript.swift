@@ -24,7 +24,7 @@
             } catch {
                 return
             }
-            if let time = row.timestamp.flatMap(Anthropic.Code.instant), transcript.recorded.map({ time > $0 }) ?? true {
+            if let time = row.timestamp?.instant, transcript.recorded.map({ time > $0 }) ?? true {
                 transcript.recorded = time
             }
             guard let id = row.sessionId.flatMap(Agent.Session.ID.init), id == transcript.session.id else { return }
