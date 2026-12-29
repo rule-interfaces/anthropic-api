@@ -1,6 +1,6 @@
 #if Agent
     public import Agent
-    public import Anthropic
+    public import Anthropic_API
     public import Byte
     import ISO_8601_1
     import JSON

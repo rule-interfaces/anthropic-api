@@ -9,23 +9,25 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Install
 
 - `.package(url: "https://github.com/rule-interfaces/anthropic-api", branch: "main")`
-- `.product(name: "Anthropic", package: "anthropic-api")`
 - `.product(name: "Anthropic API", package: "anthropic-api")`
-- `.product(name: "Anthropic Hook", package: "anthropic-api")`
-- `.product(name: "Anthropic HTTP Client", package: "anthropic-api")`
-- `.product(name: "Anthropic Test Support", package: "anthropic-api")`
+- `.product(name: "Anthropic API Agent Sessions", package: "anthropic-api")`
+- `.product(name: "Anthropic API Hook", package: "anthropic-api")`
+- `.product(name: "Anthropic API HTTP Client", package: "anthropic-api")`
+- `.product(name: "Anthropic API Test Support", package: "anthropic-api")`
 
 ## Products
 
-- `Anthropic` (library)
 - `Anthropic API` (library)
-- `Anthropic Hook` (library)
-- `Anthropic HTTP Client` (library)
-- `Anthropic Test Support` (library)
+- `Anthropic API Agent Sessions` (library)
+- `Anthropic API Hook` (library)
+- `Anthropic API HTTP Client` (library)
+- `Anthropic API Test Support` (library)
 
 ## Traits
 
+- `Agent`
 - `HTTPClient`
+- `Routines`
 
 ## Platforms
 
@@ -37,12 +39,9 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ## Interface
 
-### Anthropic
-
-- `Anthropic` (enum)
-
 ### Anthropic_API
 
+- `Anthropic` (enum)
 - `Anthropic.API` (struct)
 - `Anthropic.API.Interface` (protocol)
 - `Anthropic.Error` (struct)
@@ -61,7 +60,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Anthropic.Routines` (struct)
 - `Anthropic.Routines.Interface` (protocol)
 
-### Anthropic_Hook
+### Anthropic_API_Hook
 
 - `Anthropic.Hook` (enum)
 - `Anthropic.Hook.Agent` (struct)
@@ -93,7 +92,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Anthropic.Hook.Tool.Use.ID` (struct)
 - `Anthropic.Hook.Tool.Write` (struct)
 
-### Anthropic_Test_Support
+### Anthropic_API_Test_Support
 
 - `Anthropic.API.Laws` (enum)
 

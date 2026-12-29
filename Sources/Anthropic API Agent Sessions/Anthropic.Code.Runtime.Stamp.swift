@@ -1,5 +1,5 @@
 #if Agent
-    import Anthropic
+    import Anthropic_API
     import Time
 
     extension Anthropic.Code.Runtime {

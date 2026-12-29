@@ -1,6 +1,6 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Anthropic_API
-    import Anthropic_HTTP_Client
+    import Anthropic_API_HTTP_Client
     import Benchmark
     import Testing
 

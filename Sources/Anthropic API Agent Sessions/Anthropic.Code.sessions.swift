@@ -1,6 +1,6 @@
 #if Agent
     public import Agent
-    public import Anthropic
+    public import Anthropic_API
     public import File_System
 
     extension Anthropic.Code {

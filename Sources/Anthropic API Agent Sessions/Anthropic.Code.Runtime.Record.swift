@@ -1,5 +1,5 @@
 #if Agent
-    import Anthropic
+    import Anthropic_API
 
     extension Anthropic.Code.Runtime {
         struct Record: Decodable {

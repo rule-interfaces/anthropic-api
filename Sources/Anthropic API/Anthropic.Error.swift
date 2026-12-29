@@ -1,15 +1,17 @@
-public import JSON
-public import JSON_Macros
+#if Routines
+    public import JSON
+    public import JSON_Macros
 
-extension Anthropic {
-    @Coded(nulls: .omitted)
-    @frozen public struct Error: JSON.Coded, Hashable {
-        public var type: String
-        public var message: String?
+    extension Anthropic {
+        @Coded(nulls: .omitted)
+        @frozen public struct Error: JSON.Coded, Hashable {
+            public var type: String
+            public var message: String?
 
-        public init(type: String, message: String? = nil) {
-            self.type = type
-            self.message = message
+            public init(type: String, message: String? = nil) {
+                self.type = type
+                self.message = message
+            }
         }
     }
-}
+#endif

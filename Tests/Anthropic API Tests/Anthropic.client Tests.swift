@@ -1,7 +1,7 @@
 #if HTTPClient
     import Anthropic_API
-    import Anthropic_HTTP_Client
-    import Anthropic_Test_Support
+    import Anthropic_API_HTTP_Client
+    import Anthropic_API_Test_Support
     import HTTP
     import HTTP_Client
     import HTTP_Client_Interface

@@ -12,22 +12,28 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Anthropic", targets: ["Anthropic"]),
-        .library(name: "Anthropic Agent Sessions", targets: ["Anthropic Agent Sessions"]),
         .library(name: "Anthropic API", targets: ["Anthropic API"]),
-        .library(name: "Anthropic Hook", targets: ["Anthropic Hook"]),
-        .library(name: "Anthropic HTTP Client", targets: ["Anthropic HTTP Client"]),
-        .library(name: "Anthropic Test Support", targets: ["Anthropic Test Support"]),
+        .library(name: "Anthropic API Agent Sessions", targets: ["Anthropic API Agent Sessions"]),
+        .library(name: "Anthropic API Hook", targets: ["Anthropic API Hook"]),
+        .library(name: "Anthropic API HTTP Client", targets: ["Anthropic API HTTP Client"]),
+        .library(name: "Anthropic API Test Support", targets: ["Anthropic API Test Support"]),
     ],
     traits: [
-        .trait(name: "Agent", description: "Anthropic Agent Sessions: Claude Code's session records as the sessions of agent"),
-        .trait(name: "HTTPClient", description: "Anthropic HTTP Client: the origin, the bearer token, the version and the beta header over http-client"),
+        .trait(name: "Agent", description: "Anthropic API Agent Sessions: Claude Code's session records as the sessions of agent"),
+        .trait(
+            name: "HTTPClient",
+            description: "Anthropic API HTTP Client: the origin, the bearer token, the version and the beta header over http-client",
+            enabledTraits: ["Routines"]
+        ),
+        .trait(name: "Routines", description: "Anthropic API: the contracts and routes of Claude Code's routines"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/agent", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
+        .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
+        .package(url: "https://github.com/rule-codes/time", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "JSON"]),
         .package(
@@ -47,24 +53,22 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Anthropic"
-        ),
-        .target(
-            name: "Anthropic Agent Sessions",
+            name: "Anthropic API Agent Sessions",
             dependencies: [
-                .target(name: "Anthropic"),
+                .target(name: "Anthropic API"),
                 .product(name: "Agent", package: "agent", condition: .when(traits: ["Agent"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Agent"])),
                 .product(name: "File System", package: "file-system", condition: .when(traits: ["Agent"])),
                 .product(name: "ISO 8601-1", package: "iso-8601-1", condition: .when(traits: ["Agent"])),
                 .product(name: "JSON", package: "json", condition: .when(traits: ["Agent"])),
                 .product(name: "JSON Standard Library Integration", package: "json", condition: .when(traits: ["Agent"])),
+                .product(name: "Kernel", package: "kernel", condition: .when(traits: ["Agent"])),
+                .product(name: "Time", package: "time", condition: .when(traits: ["Agent"])),
             ]
         ),
         .target(
             name: "Anthropic API",
             dependencies: [
-                .target(name: "Anthropic"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
@@ -79,9 +83,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Anthropic Hook",
+            name: "Anthropic API Hook",
             dependencies: [
-                .target(name: "Anthropic"),
+                .target(name: "Anthropic API"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "JSON", package: "json"),
@@ -89,7 +93,7 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Anthropic HTTP Client",
+            name: "Anthropic API HTTP Client",
             dependencies: [
                 .target(name: "Anthropic API"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
@@ -100,7 +104,7 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Anthropic Test Support",
+            name: "Anthropic API Test Support",
             dependencies: [
                 .target(name: "Anthropic API")
             ]
@@ -109,8 +113,8 @@ let package = Package(
             name: "Anthropic API Tests",
             dependencies: [
                 .target(name: "Anthropic API"),
-                .target(name: "Anthropic HTTP Client"),
-                .target(name: "Anthropic Test Support"),
+                .target(name: "Anthropic API HTTP Client"),
+                .target(name: "Anthropic API Test Support"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "HTTP", package: "http"),
@@ -136,19 +140,19 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Anthropic Agent Sessions Tests",
+            name: "Anthropic API Agent Sessions Tests",
             dependencies: [
                 .product(name: "File System Test Support", package: "file-system", condition: .when(traits: ["Agent"])),
-                .target(name: "Anthropic"),
-                .target(name: "Anthropic Agent Sessions"),
+                .target(name: "Anthropic API"),
+                .target(name: "Anthropic API Agent Sessions"),
                 .product(name: "Agent", package: "agent", condition: .when(traits: ["Agent"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Agent"])),
             ]
         ),
         .testTarget(
-            name: "Anthropic Hook Tests",
+            name: "Anthropic API Hook Tests",
             dependencies: [
-                .target(name: "Anthropic Hook")
+                .target(name: "Anthropic API Hook")
             ]
         ),
     ],

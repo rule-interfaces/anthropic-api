@@ -1,5 +1,5 @@
 #if Agent
-    import Anthropic
+    import Anthropic_API
     import Byte
     import ISO_8601_1
     import Time

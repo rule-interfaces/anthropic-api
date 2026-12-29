@@ -1,7 +1,7 @@
 #if Agent
     import Agent
-    import Anthropic
-    import Anthropic_Agent_Sessions
+    import Anthropic_API
+    import Anthropic_API_Agent_Sessions
     import Byte
     import Testing
 

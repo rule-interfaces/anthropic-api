@@ -1,27 +1,29 @@
-public import JSON
+#if Routines
+    public import JSON
 
-extension Anthropic.Routine {
-    @frozen public struct ID: RawRepresentable, Hashable {
-        public let rawValue: String
+    extension Anthropic.Routine {
+        @frozen public struct ID: RawRepresentable, Hashable {
+            public let rawValue: String
 
-        public init(rawValue: String) {
-            self.rawValue = rawValue
+            public init(rawValue: String) {
+                self.rawValue = rawValue
+            }
         }
     }
-}
 
-extension Anthropic.Routine.ID: LosslessStringConvertible {
-    public init(_ description: String) {
-        self.init(rawValue: description)
+    extension Anthropic.Routine.ID: LosslessStringConvertible {
+        public init(_ description: String) {
+            self.init(rawValue: description)
+        }
+
+        public var description: String { rawValue }
     }
 
-    public var description: String { rawValue }
-}
-
-extension Anthropic.Routine.ID: ExpressibleByStringLiteral {
-    public init(stringLiteral value: String) {
-        self.init(rawValue: value)
+    extension Anthropic.Routine.ID: ExpressibleByStringLiteral {
+        public init(stringLiteral value: String) {
+            self.init(rawValue: value)
+        }
     }
-}
 
-extension Anthropic.Routine.ID: JSON.Coded {}
+    extension Anthropic.Routine.ID: JSON.Coded {}
+#endif
