@@ -1,5 +1,7 @@
 #if Agent
     import Anthropic_API
+    import Byte
+    import ISO_8601_1
     import Time
 
     extension Anthropic.Code.Runtime {
@@ -23,7 +25,12 @@
     extension Anthropic.Code.Runtime.Stamp {
         var instant: Time.Instant? {
             switch self {
-            case .text(let text): return Anthropic.Code.instant(text)
+            case .text(let text):
+                do throws(ISO.`8601`.`1`.DateTime.Parser<ArraySlice<Byte>>.Error) {
+                    return try ISO.`8601`.`1`.DateTime(text).instant
+                } catch {
+                    return nil
+                }
 
             case .number(let number):
                 let seconds = number > 100_000_000_000 ? number / 1_000 : number
