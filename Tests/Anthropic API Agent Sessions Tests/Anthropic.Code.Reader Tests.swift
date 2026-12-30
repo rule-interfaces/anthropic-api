@@ -37,5 +37,25 @@
                 #expect(reader.read(at: now).map(\.state) == [.working])
             }
         }
+
+        @Test func `the sessions of a home come newest first, as they are polled`() async throws {
+            try await File.Directory.temporary { home in
+                let transcripts = File.Directory(Anthropic.Code.Transcript.folder(in: home).path / "-project")
+                for (number, title, time) in [(1, "Older", "2026-01-02T03:04:05Z"), (2, "Newer", "2026-01-02T03:04:06Z")] {
+                    let id = "00000000-0000-4000-8000-00000000000\(number)"
+                    let line = """
+                        {"type":"user","timestamp":"\(time)","sessionId":"\(id)","customTitle":"\(title)"}
+
+                        """
+                    try Self.write(line, to: transcripts.path / "\(id).jsonl", in: transcripts)
+                }
+                var first: [Agent.Session] = []
+                for await sessions in Anthropic.Code.sessions(home: home, clock: Swift.ContinuousClock())() {
+                    first = sessions
+                    break
+                }
+                #expect(first.map(\.title) == ["Newer", "Older"])
+            }
+        }
     }
 #endif

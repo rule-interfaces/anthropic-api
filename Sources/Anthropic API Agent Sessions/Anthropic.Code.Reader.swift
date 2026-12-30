@@ -27,7 +27,7 @@
 
     extension Anthropic.Code.Reader {
         public mutating func read(at now: Time.Instant) -> [Agent.Session] {
-            var sessions = Dictionary(transcripts.read(at: now).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            var sessions = Dictionary(uniqueKeysWithValues: transcripts.read(at: now).map { ($0.id, $0) })
             for bytes in Self.records(in: runtimes) {
                 guard let session = Anthropic.Code.Runtime.session(bytes, at: now) else { continue }
                 sessions[session.id] = session

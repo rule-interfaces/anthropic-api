@@ -31,6 +31,17 @@
             #expect(transcript.recorded != nil)
         }
 
+        @Test func `an older line leaves the newest time`() throws {
+            var transcript = try Self.transcript()
+            for time in ["2026-01-02T03:04:05Z", "2026-01-01T00:00:00Z"] {
+                let line = """
+                    {"type":"user","timestamp":"\(time)","sessionId":"\(Self.id)"}
+                    """
+                Anthropic.Code.Transcript.apply([Byte](utf8: line), to: &transcript)
+            }
+            #expect(transcript.recorded == Time.Instant(secondsSinceUnixEpoch: 1_767_323_045))
+        }
+
         @Test func `a line of another session changes neither title nor folder`() throws {
             var transcript = try Self.transcript()
             let line = """
