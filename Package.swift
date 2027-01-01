@@ -46,10 +46,12 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/clock", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-6750", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -137,6 +139,7 @@ let package = Package(
                     condition: .when(traits: ["HTTPClient"])
                 ),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -147,6 +150,7 @@ let package = Package(
                 .target(name: "Anthropic API Agent Sessions"),
                 .product(name: "Agent", package: "agent", condition: .when(traits: ["Agent"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Agent"])),
+                .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["Agent"])),
             ]
         ),
         .testTarget(

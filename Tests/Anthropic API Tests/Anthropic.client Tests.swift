@@ -10,6 +10,7 @@
     import IETF_RFC_3986
     import IETF_RFC_9110
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension Anthropic.Routine {
@@ -21,7 +22,7 @@
     }
 
     extension Anthropic.Routine.Test.Integration {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the client sends each fire to the origin with the token, the version and the beta`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])

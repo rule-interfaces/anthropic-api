@@ -2,6 +2,7 @@
     import Agent
     import Anthropic_API
     import Anthropic_API_Agent_Sessions
+    import Clock_Concurrency
     import File_System_Test_Support
     import Testing
 
@@ -50,7 +51,7 @@
                     try Self.write(line, to: transcripts.path / "\(id).jsonl", in: transcripts)
                 }
                 var first: [Agent.Session] = []
-                for await sessions in Anthropic.Code.sessions(home: home, clock: Swift.ContinuousClock())() {
+                for await sessions in Anthropic.Code.sessions(home: home, clock: Clock.Test())() {
                     first = sessions
                     break
                 }
