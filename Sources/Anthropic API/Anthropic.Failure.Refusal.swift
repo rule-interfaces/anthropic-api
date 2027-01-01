@@ -70,14 +70,14 @@
                 buffer.content = nil
                 return
             }
-            var text: [UInt8] = []
+            let text: [Byte]
             do throws(JSON.Error) {
-                try Anthropic.Error.Envelope.coder.serialize(.init(error: error), into: &text)
+                text = try Anthropic.Error.Envelope.coder.serialize(.init(error: error))
             } catch {
                 throw .unprintable
             }
             buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/json")))
-            buffer.content = text.map(Byte.init(bitPattern:))
+            buffer.content = text
         }
     }
 
