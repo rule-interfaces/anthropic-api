@@ -11,8 +11,6 @@
 
             init(from decoder: any Decoder) throws {
                 let container = try decoder.singleValueContainer()
-                // swift-linter:disable:next do throws for typed catch
-                // REASON: Decodable's containers throw untyped; a stamp that is not text is a number.
                 do {
                     self = .text(try container.decode(Swift.String.self))
                 } catch {
