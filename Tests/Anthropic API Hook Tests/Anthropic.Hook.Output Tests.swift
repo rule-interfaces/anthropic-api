@@ -49,4 +49,21 @@ struct `Anthropic.Hook.Output Tests` {
         #expect(output.specific?.event == .sessionStart)
         #expect(output.json["hookSpecificOutput"]["additionalContext"] == "Current branch: main")
     }
+
+    @Test(
+        arguments: [
+            (Anthropic.Hook.Output.Specific.postToolBatch(context: "Ledger module"), "PostToolBatch"),
+            (.subagentStart(context: "Ledger module"), "SubagentStart"),
+        ]
+    )
+    func `context after a batch and at a subagent's start names its event`(
+        specific: Anthropic.Hook.Output.Specific,
+        event: String
+    ) {
+        #expect(specific.event.rawValue == event)
+        #expect(
+            Anthropic.Hook.Output(specific: specific).json.serialize()
+                == #"{"hookSpecificOutput":{"hookEventName":"\#(event)","additionalContext":"Ledger module"}}"#
+        )
+    }
 }

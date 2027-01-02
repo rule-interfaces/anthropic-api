@@ -23,7 +23,13 @@ extension Anthropic.Hook.Event.Name {
 
     public static var postToolUse: Self { "PostToolUse" }
 
+    public static var postToolBatch: Self { "PostToolBatch" }
+
     public static var sessionStart: Self { "SessionStart" }
+
+    public static var subagentStart: Self { "SubagentStart" }
+
+    public static var preCompact: Self { "PreCompact" }
 
     public static var postCompact: Self { "PostCompact" }
 }

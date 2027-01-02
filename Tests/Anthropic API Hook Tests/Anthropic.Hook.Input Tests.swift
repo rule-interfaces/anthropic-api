@@ -118,6 +118,73 @@ struct `Anthropic.Hook.Input Tests` {
     }
 
     @Test
+    func `a recorded start of a subagent names the subagent`() throws {
+        let input = try recorded("SubagentStart")
+        #expect(input.event == .subagentStart(.init(id: "a0000000000000001", kind: "Explore")))
+        #expect(input.event.name == .subagentStart)
+        #expect(input.agent == .init(id: "a0000000000000001", kind: "Explore"))
+        #expect(input.mode == nil)
+    }
+
+    @Test(arguments: [("PreCompact", String?.none), ("PreCompact.instructions", "Keep the names of the files")])
+    func `a recorded start of a compaction gives its trigger and instructions`(name: String, instructions: String?) throws {
+        let input = try recorded(name)
+        #expect(input.event == .preCompact(.manual, instructions: instructions))
+        #expect(input.event.name == .preCompact)
+    }
+
+    @Test
+    func `a recorded batch gives each call with the response the model reads`() throws {
+        let input = try recorded("PostToolBatch.Bash.Read")
+        #expect(input.event.name == .postToolBatch)
+        guard case .postToolBatch(let results) = input.event else {
+            Issue.record("expected a batch")
+            return
+        }
+        #expect(results.map(\.call.name) == [.bash, .read])
+        #expect(results.map(\.call.id) == ["toolu_000000000000000000000001", "toolu_000000000000000000000002"])
+        #expect(results.map(\.response) == ["hello", "1\tone\n2\t"])
+        #expect(results.first?.call.bash == .init(command: "echo hello"))
+    }
+
+    @Test
+    func `a recorded batch keeps a response of content blocks`() throws {
+        guard case .postToolBatch(let results) = try recorded("PostToolBatch.Read.ToolSearch").event else {
+            Issue.record("expected a batch")
+            return
+        }
+        #expect(results.last?.response == [["type": "tool_reference", "tool_name": "NotebookEdit"]])
+    }
+
+    @Test(
+        arguments: [
+            ("PreToolUse.Bash", [Path]()),
+            ("PreToolUse.Read", ["/home/user/project/notes.txt"]),
+            ("PreToolUse.Read.Subagent", ["/home/user/project/new.txt"]),
+            ("PreToolUse.Write", ["/home/user/project/new.txt"]),
+            ("PreToolUse.Edit", ["/home/user/project/notes.txt"]),
+            ("PreToolUse.NotebookEdit", ["/home/user/project/book.ipynb"]),
+            ("PreToolUse.Glob", ["."]),
+            ("PreToolUse.Grep", ["notes.txt"]),
+            ("PostToolUse.Edit", ["/home/user/project/notes.txt"]),
+            ("PostToolBatch.Edit.Write", ["/home/user/project/notes.txt", "/home/user/project/new.txt"]),
+            ("SessionStart.startup", []),
+            ("SubagentStart", []),
+            ("PreCompact", []),
+            ("Stop", []),
+        ]
+    )
+    func `the calls of a recorded event name their paths as the call wrote them`(name: String, paths: [Path]) throws {
+        #expect(try recorded(name).event.calls.flatMap(\.paths) == paths)
+    }
+
+    @Test
+    func `a recorded resume and a recorded start after a compaction give their sources`() throws {
+        #expect(try recorded("SessionStart.resume").event == .sessionStart(.resume))
+        #expect(try recorded("SessionStart.compact").event == .sessionStart(.compact))
+    }
+
+    @Test
     func `Edit, MultiEdit and NotebookEdit calls are read by their own readers`() {
         let edit = Anthropic.Hook.Tool.Call(
             name: .edit,
@@ -176,6 +243,12 @@ struct `Anthropic.Hook.Input Tests` {
             (#"{"hook_event_name": "PostToolUse", "tool_name": "Bash", "tool_input": {}}"#, "tool_response"),
             (#"{"hook_event_name": "SessionStart"}"#, "source"),
             (#"{"hook_event_name": "PostCompact"}"#, "trigger"),
+            (#"{"hook_event_name": "PreCompact"}"#, "trigger"),
+            (#"{"hook_event_name": "SubagentStart"}"#, "agent_id"),
+            (#"{"hook_event_name": "SubagentStart", "agent_id": "a1"}"#, "agent_type"),
+            (#"{"hook_event_name": "PostToolBatch"}"#, "tool_calls"),
+            (#"{"hook_event_name": "PostToolBatch", "tool_calls": [{}]}"#, "tool_response"),
+            (#"{"hook_event_name": "PostToolBatch", "tool_calls": [{"tool_response": ""}]}"#, "tool_name"),
         ]
     )
     func `a payload without a member its event needs is refused`(text: String, member: String) {

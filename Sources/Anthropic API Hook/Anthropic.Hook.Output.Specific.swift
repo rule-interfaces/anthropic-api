@@ -2,7 +2,9 @@ extension Anthropic.Hook.Output {
     @frozen public enum Specific: Hashable {
         case preToolUse(Anthropic.Hook.Permission?, context: Swift.String? = nil)
         case postToolUse(context: Swift.String)
+        case postToolBatch(context: Swift.String)
         case sessionStart(context: Swift.String)
+        case subagentStart(context: Swift.String)
     }
 }
 
@@ -11,7 +13,9 @@ extension Anthropic.Hook.Output.Specific {
         switch self {
         case .preToolUse: .preToolUse
         case .postToolUse: .postToolUse
+        case .postToolBatch: .postToolBatch
         case .sessionStart: .sessionStart
+        case .subagentStart: .subagentStart
         }
     }
 
@@ -28,7 +32,7 @@ extension Anthropic.Hook.Output.Specific {
             }
             context = text
 
-        case .postToolUse(let text), .sessionStart(let text):
+        case .postToolUse(let text), .postToolBatch(let text), .sessionStart(let text), .subagentStart(let text):
             context = text
         }
         if let context {

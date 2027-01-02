@@ -25,6 +25,17 @@ extension Anthropic.Hook.Tool.Call {
 }
 
 extension Anthropic.Hook.Tool.Call {
+    public var paths: [Path] {
+        let member: Swift.String
+        switch name {
+        case .read, .write, .edit, .multiedit: member = "file_path"
+        case .notebook: member = "notebook_path"
+        case .glob, .grep: member = "path"
+        default: return []
+        }
+        return Path(member: input[member]).map { [$0] } ?? []
+    }
+
     public var bash: Anthropic.Hook.Tool.Bash? {
         guard name == .bash, let command = Swift.String(input["command"] as JSON?) else { return nil }
         return .init(command: command)

@@ -1,3 +1,5 @@
+public import Cardinal
+
 extension Anthropic.Hook {
     @frozen public struct Output: Hashable {
         public var message: Swift.String?
@@ -11,6 +13,9 @@ extension Anthropic.Hook {
 }
 
 extension Anthropic.Hook.Output {
+    // SOURCE: Claude Code hooks reference, JSON output
+    public static var limit: Cardinal { 10_000 }
+
     public var json: JSON {
         var members: [(Swift.String, JSON)] = []
         if let message {

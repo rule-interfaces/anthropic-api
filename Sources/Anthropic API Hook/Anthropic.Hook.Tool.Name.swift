@@ -17,6 +17,8 @@ extension Anthropic.Hook.Tool.Name: ExpressibleByStringLiteral {
 extension Anthropic.Hook.Tool.Name {
     public static var bash: Self { "Bash" }
 
+    public static var read: Self { "Read" }
+
     public static var write: Self { "Write" }
 
     public static var edit: Self { "Edit" }
@@ -24,4 +26,8 @@ extension Anthropic.Hook.Tool.Name {
     public static var multiedit: Self { "MultiEdit" }
 
     public static var notebook: Self { "NotebookEdit" }
+
+    public static var glob: Self { "Glob" }
+
+    public static var grep: Self { "Grep" }
 }

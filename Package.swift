@@ -13,13 +13,17 @@ let package = Package(
     ],
     products: [
         .library(name: "Anthropic API", targets: ["Anthropic API"]),
+        .library(name: "Anthropic API Agent Context", targets: ["Anthropic API Agent Context"]),
         .library(name: "Anthropic API Agent Sessions", targets: ["Anthropic API Agent Sessions"]),
         .library(name: "Anthropic API Hook", targets: ["Anthropic API Hook"]),
         .library(name: "Anthropic API HTTP Client", targets: ["Anthropic API HTTP Client"]),
         .library(name: "Anthropic API Test Support", targets: ["Anthropic API Test Support"]),
     ],
     traits: [
-        .trait(name: "Agent", description: "Anthropic API Agent Sessions: Claude Code's session records as the sessions of agent"),
+        .trait(
+            name: "Agent",
+            description: "Anthropic API Agent Sessions: Claude Code's session records as the sessions of agent; Anthropic API Agent Context: its hooks as the moments and the context of agent"
+        ),
         .trait(
             name: "HTTPClient",
             description: "Anthropic API HTTP Client: the origin, the bearer token, the version and the beta header over http-client",
@@ -29,10 +33,15 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
-        .package(url: "https://github.com/rule-codes/agent", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/agent",
+            branch: "main",
+            traits: [.trait(name: "Context", condition: .when(traits: ["Agent"]))]
+        ),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
+        .package(url: "https://github.com/rule-codes/logic", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "JSON"]),
@@ -54,6 +63,15 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
+        .target(
+            name: "Anthropic API Agent Context",
+            dependencies: [
+                .target(name: "Anthropic API Hook"),
+                .product(name: "Agent", package: "agent", condition: .when(traits: ["Agent"])),
+                .product(name: "Agent Context", package: "agent", condition: .when(traits: ["Agent"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Agent"])),
+            ]
+        ),
         .target(
             name: "Anthropic API Agent Sessions",
             dependencies: [
@@ -140,6 +158,16 @@ let package = Package(
                 ),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
+            ]
+        ),
+        .testTarget(
+            name: "Anthropic API Agent Context Tests",
+            dependencies: [
+                .target(name: "Anthropic API Hook"),
+                .target(name: "Anthropic API Agent Context"),
+                .product(name: "Agent", package: "agent", condition: .when(traits: ["Agent"])),
+                .product(name: "Agent Context", package: "agent", condition: .when(traits: ["Agent"])),
+                .product(name: "Logic", package: "logic", condition: .when(traits: ["Agent"])),
             ]
         ),
         .testTarget(
